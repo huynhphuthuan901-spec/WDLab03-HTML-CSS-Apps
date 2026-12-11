@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BếpXanh — Sổ tay quản lý công thức nấu ăn gia đình">
+  <title>BếpXanh | Sổ tay công thức</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/icons/logo.svg" alt="Logo BếpXanh" width="40" height="40">
+      <span>Bếp<b>Xanh</b><small>Sổ tay công thức</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#overview">Tổng quan</a>
+      <a href="#recipes">Công thức</a>
+      <a href="#data">Bảng dữ liệu</a>
+      <a href="#groups">Nhóm món</a>
+      <a class="nav-cta" href="#add-recipe">+ Thêm công thức</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="hero">
+      <div class="hero-text">
+        <span class="overline">QUẢN LÝ CÔNG THỨC NẤU ĂN</span>
+        <h1>Nấu gì hôm nay? <em>Mở sổ là có.</em></h1>
+        <p>BếpXanh giúp gia đình lưu và tra cứu công thức theo nhóm món, thời gian nấu và độ khó, ngay cả khi không có mạng.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#recipes">Xem công thức</a>
+          <a class="btn btn-ghost" href="#add-recipe">Thêm công thức mới</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/images/hero.svg" alt="Minh họa tô phở bốc khói trên bàn ăn" width="600" height="420">
+        <figcaption class="hero-tag">10 công thức · 4 nhóm món</figcaption>
+      </figure>
+    </section>
+
+    <section class="stats" aria-label="Thống kê nhanh">
+      <article class="stat"><strong>10</strong><p>Công thức đã lưu</p></article>
+      <article class="stat"><strong>4</strong><p>Nhóm món</p></article>
+      <article class="stat"><strong>48'</strong><p>Thời gian nấu trung bình</p></article>
+      <article class="stat"><strong>5</strong><p>Món dễ cho người mới</p></article>
+    </section>
+
+    <section id="recipes" class="recipes">
+      <div class="section-head">
+        <span class="overline">DANH SÁCH CÔNG THỨC</span>
+        <h2>Tất cả món ăn <span class="count-badge">10 món</span></h2>
+        <p>Chọn nhóm món để lọc, bấm vào ảnh hoặc tên món để xem chi tiết.</p>
+      </div>
+      <div class="filter-zone">
+        <input class="filter-input" type="radio" name="filter" id="f-all" checked>
+        <input class="filter-input" type="radio" name="filter" id="f-main">
+        <input class="filter-input" type="radio" name="filter" id="f-soup">
+        <input class="filter-input" type="radio" name="filter" id="f-veg">
+        <input class="filter-input" type="radio" name="filter" id="f-dessert">
+        <div class="filters" role="group" aria-label="Lọc theo nhóm món">
+          <label for="f-all">Tất cả</label>
+          <label for="f-main">Món chính</label>
+          <label for="f-soup">Canh & súp</label>
+          <label for="f-veg">Món chay</label>
+          <label for="f-dessert">Tráng miệng</label>
+        </div>
+        <div class="recipe-grid">
+          <article class="recipe-card" data-group="main">
+            <a class="card-media" href="#ct01">
+              <img src="assets/images/ct01-pho-bo.svg" alt="Ảnh minh họa món Phở bò Hà Nội" width="800" height="600">
+              <span class="badge" data-group="main">Món chính</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT01</span>
+              <h3><a href="#ct01">Phở bò Hà Nội</a></h3>
+              <p>Nước dùng ninh xương trong, thơm quế hồi, ăn cùng bánh phở mềm và thịt bò tái.</p>
+              <ul class="card-meta">
+                <li>90 phút</li>
+                <li class="level" data-level="hard">Khó</li>
+                <li>4 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="main">
+            <a class="card-media" href="#ct02">
+              <img src="assets/images/ct02-com-tam.svg" alt="Ảnh minh họa món Cơm tấm sườn nướng" width="800" height="600">
+              <span class="badge" data-group="main">Món chính</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT02</span>
+              <h3><a href="#ct02">Cơm tấm sườn nướng</a></h3>
+              <p>Sườn ướp sả mật ong nướng than, ăn với cơm tấm, đồ chua và mỡ hành.</p>
+              <ul class="card-meta">
+                <li>60 phút</li>
+                <li class="level" data-level="medium">Trung bình</li>
+                <li>2 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="main">
+            <a class="card-media" href="#ct03">
+              <img src="assets/images/ct03-bun-cha.svg" alt="Ảnh minh họa món Bún chả Hà Nội" width="800" height="600">
+              <span class="badge" data-group="main">Món chính</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT03</span>
+              <h3><a href="#ct03">Bún chả Hà Nội</a></h3>
+              <p>Chả viên và thịt ba chỉ nướng, chấm nước mắm chua ngọt với bún và rau sống.</p>
+              <ul class="card-meta">
+                <li>70 phút</li>
+                <li class="level" data-level="medium">Trung bình</li>
+                <li>3 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="soup">
+            <a class="card-media" href="#ct04">
+              <img src="assets/images/ct04-canh-chua.svg" alt="Ảnh minh họa món Canh chua cá lóc" width="800" height="600">
+              <span class="badge" data-group="soup">Canh & súp</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT04</span>
+              <h3><a href="#ct04">Canh chua cá lóc</a></h3>
+              <p>Vị chua thanh của me, ngọt của dứa, cà chua và giá, đặc trưng miền Tây.</p>
+              <ul class="card-meta">
+                <li>40 phút</li>
+                <li class="level" data-level="medium">Trung bình</li>
+                <li>4 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="soup">
+            <a class="card-media" href="#ct05">
+              <img src="assets/images/ct05-sup-bi-do.svg" alt="Ảnh minh họa món Súp bí đỏ kem sữa" width="800" height="600">
+              <span class="badge" data-group="soup">Canh & súp</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT05</span>
+              <h3><a href="#ct05">Súp bí đỏ kem sữa</a></h3>
+              <p>Bí đỏ hầm nhừ xay mịn với sữa tươi, béo nhẹ, hợp bữa sáng hoặc khai vị.</p>
+              <ul class="card-meta">
+                <li>35 phút</li>
+                <li class="level" data-level="easy">Dễ</li>
+                <li>3 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="veg">
+            <a class="card-media" href="#ct06">
+              <img src="assets/images/ct06-dau-hu-sot-ca.svg" alt="Ảnh minh họa món Đậu hũ sốt cà chua" width="800" height="600">
+              <span class="badge" data-group="veg">Món chay</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT06</span>
+              <h3><a href="#ct06">Đậu hũ sốt cà chua</a></h3>
+              <p>Đậu hũ chiên vàng rim sốt cà chua đậm đà, món chay nhanh cho ngày bận rộn.</p>
+              <ul class="card-meta">
+                <li>25 phút</li>
+                <li class="level" data-level="easy">Dễ</li>
+                <li>2 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="veg">
+            <a class="card-media" href="#ct07">
+              <img src="assets/images/ct07-goi-cuon-chay.svg" alt="Ảnh minh họa món Gỏi cuốn chay" width="800" height="600">
+              <span class="badge" data-group="veg">Món chay</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT07</span>
+              <h3><a href="#ct07">Gỏi cuốn chay</a></h3>
+              <p>Bánh tráng cuốn rau sống, bún, đậu hũ và cà rốt, chấm tương đậu phộng.</p>
+              <ul class="card-meta">
+                <li>30 phút</li>
+                <li class="level" data-level="easy">Dễ</li>
+                <li>4 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="veg">
+            <a class="card-media" href="#ct08">
+              <img src="assets/images/ct08-rau-cu-xao.svg" alt="Ảnh minh họa món Rau củ xào nấm" width="800" height="600">
+              <span class="badge" data-group="veg">Món chay</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT08</span>
+              <h3><a href="#ct08">Rau củ xào nấm</a></h3>
+              <p>Bông cải, cà rốt, nấm đông cô xào nhanh lửa lớn, giữ màu xanh giòn.</p>
+              <ul class="card-meta">
+                <li>20 phút</li>
+                <li class="level" data-level="easy">Dễ</li>
+                <li>3 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="dessert">
+            <a class="card-media" href="#ct09">
+              <img src="assets/images/ct09-banh-flan.svg" alt="Ảnh minh họa món Bánh flan caramel" width="800" height="600">
+              <span class="badge" data-group="dessert">Tráng miệng</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT09</span>
+              <h3><a href="#ct09">Bánh flan caramel</a></h3>
+              <p>Lớp caramel đắng nhẹ phủ trên phần bánh trứng sữa mềm mịn, ăn lạnh.</p>
+              <ul class="card-meta">
+                <li>60 phút</li>
+                <li class="level" data-level="medium">Trung bình</li>
+                <li>6 người</li>
+              </ul>
+            </div>
+          </article>
+          <article class="recipe-card" data-group="dessert">
+            <a class="card-media" href="#ct10">
+              <img src="assets/images/ct10-che-dau-xanh.svg" alt="Ảnh minh họa món Chè đậu xanh nước cốt dừa" width="800" height="600">
+              <span class="badge" data-group="dessert">Tráng miệng</span>
+            </a>
+            <div class="card-body">
+              <span class="card-code">CT10</span>
+              <h3><a href="#ct10">Chè đậu xanh nước cốt dừa</a></h3>
+              <p>Đậu xanh nấu nhừ ngọt thanh, rưới nước cốt dừa béo và mè rang.</p>
+              <ul class="card-meta">
+                <li>45 phút</li>
+                <li class="level" data-level="easy">Dễ</li>
+                <li>4 người</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="data">
+      <div class="section-head">
+        <span class="overline">DATASET</span>
+        <h2>Bảng dữ liệu công thức</h2>
+        <p>Dữ liệu mẫu tĩnh, thống nhất với danh sách thẻ ở trên.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Danh sách 10 công thức trong BếpXanh</caption>
+          <thead>
+            <tr><th>Mã</th><th>Tên món</th><th>Nhóm</th><th>Thời gian</th><th>Độ khó</th><th>Khẩu phần</th><th>Kcal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CT01</td><td><a href="#ct01">Phở bò Hà Nội</a></td><td>Món chính</td><td>90 phút</td><td>Khó</td><td>4</td><td>450</td></tr>
+            <tr><td>CT02</td><td><a href="#ct02">Cơm tấm sườn nướng</a></td><td>Món chính</td><td>60 phút</td><td>Trung bình</td><td>2</td><td>620</td></tr>
+            <tr><td>CT03</td><td><a href="#ct03">Bún chả Hà Nội</a></td><td>Món chính</td><td>70 phút</td><td>Trung bình</td><td>3</td><td>520</td></tr>
+            <tr><td>CT04</td><td><a href="#ct04">Canh chua cá lóc</a></td><td>Canh & súp</td><td>40 phút</td><td>Trung bình</td><td>4</td><td>280</td></tr>
+            <tr><td>CT05</td><td><a href="#ct05">Súp bí đỏ kem sữa</a></td><td>Canh & súp</td><td>35 phút</td><td>Dễ</td><td>3</td><td>210</td></tr>
+            <tr><td>CT06</td><td><a href="#ct06">Đậu hũ sốt cà chua</a></td><td>Món chay</td><td>25 phút</td><td>Dễ</td><td>2</td><td>240</td></tr>
+            <tr><td>CT07</td><td><a href="#ct07">Gỏi cuốn chay</a></td><td>Món chay</td><td>30 phút</td><td>Dễ</td><td>4</td><td>180</td></tr>
+            <tr><td>CT08</td><td><a href="#ct08">Rau củ xào nấm</a></td><td>Món chay</td><td>20 phút</td><td>Dễ</td><td>3</td><td>160</td></tr>
+            <tr><td>CT09</td><td><a href="#ct09">Bánh flan caramel</a></td><td>Tráng miệng</td><td>60 phút</td><td>Trung bình</td><td>6</td><td>230</td></tr>
+            <tr><td>CT10</td><td><a href="#ct10">Chè đậu xanh nước cốt dừa</a></td><td>Tráng miệng</td><td>45 phút</td><td>Dễ</td><td>4</td><td>260</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="groups" class="groups">
+      <div class="section-head">
+        <span class="overline">NHÓM MÓN</span>
+        <h2>Tra cứu theo nhóm</h2>
+      </div>
+      <div class="group-grid">
+          <article class="group-card" data-group="main">
+            <h3>Món chính <span>3 món</span></h3>
+            <p>Bữa trưa, bữa tối no bụng</p>
+            <ul>
+              <li><a href="#ct01">CT01 – Phở bò Hà Nội</a></li>
+              <li><a href="#ct02">CT02 – Cơm tấm sườn nướng</a></li>
+              <li><a href="#ct03">CT03 – Bún chả Hà Nội</a></li>
+            </ul>
+          </article>
+          <article class="group-card" data-group="soup">
+            <h3>Canh & súp <span>2 món</span></h3>
+            <p>Món nước thanh mát</p>
+            <ul>
+              <li><a href="#ct04">CT04 – Canh chua cá lóc</a></li>
+              <li><a href="#ct05">CT05 – Súp bí đỏ kem sữa</a></li>
+            </ul>
+          </article>
+          <article class="group-card" data-group="veg">
+            <h3>Món chay <span>3 món</span></h3>
+            <p>Rau củ, đậu hũ, nấm</p>
+            <ul>
+              <li><a href="#ct06">CT06 – Đậu hũ sốt cà chua</a></li>
+              <li><a href="#ct07">CT07 – Gỏi cuốn chay</a></li>
+              <li><a href="#ct08">CT08 – Rau củ xào nấm</a></li>
+            </ul>
+          </article>
+          <article class="group-card" data-group="dessert">
+            <h3>Tráng miệng <span>2 món</span></h3>
+            <p>Chè, bánh ngọt</p>
+            <ul>
+              <li><a href="#ct09">CT09 – Bánh flan caramel</a></li>
+              <li><a href="#ct10">CT10 – Chè đậu xanh nước cốt dừa</a></li>
+            </ul>
+          </article>
+      </div>
+    </section>
+
+    <section id="add-recipe" class="form-section">
+      <div class="section-head">
+        <span class="overline">BIỂU MẪU</span>
+        <h2>Thêm công thức mới</h2>
+        <p>Thông tin chỉ được gửi tới trang xác nhận, chưa được lưu vào danh sách.</p>
+      </div>
+      <form class="recipe-form" action="form-result.html" method="get">
+        <div class="field">
+          <label for="code">Mã công thức</label>
+          <input type="text" id="code" name="code" placeholder="VD: CT11" pattern="CT[0-9]{2}" title="CT + 2 chữ số" required>
+        </div>
+        <div class="field">
+          <label for="name">Tên món</label>
+          <input type="text" id="name" name="name" placeholder="VD: Bún bò Huế" minlength="3" required>
+        </div>
+        <div class="field">
+          <label for="group">Nhóm món</label>
+          <select id="group" name="group" required>
+            <option value="">-- Chọn nhóm --</option>
+                <option value="main">Món chính</option>
+                <option value="soup">Canh & súp</option>
+                <option value="veg">Món chay</option>
+                <option value="dessert">Tráng miệng</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="time">Thời gian nấu (phút)</label>
+          <input type="number" id="time" name="time" min="5" max="300" value="30" required>
+        </div>
+        <div class="field">
+          <label for="serve">Khẩu phần (người)</label>
+          <input type="number" id="serve" name="serve" min="1" max="20" value="2">
+        </div>
+        <div class="field">
+          <label for="photo">Ảnh món ăn</label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+        </div>
+        <fieldset class="field field-wide">
+          <legend>Độ khó</legend>
+          <label class="choice"><input type="radio" name="level" value="easy" required> Dễ</label>
+          <label class="choice"><input type="radio" name="level" value="medium"> Trung bình</label>
+          <label class="choice"><input type="radio" name="level" value="hard"> Khó</label>
+        </fieldset>
+        <fieldset class="field field-wide">
+          <legend>Gắn nhãn</legend>
+          <label class="choice"><input type="checkbox" name="tags" value="quick"> Nhanh gọn</label>
+          <label class="choice"><input type="checkbox" name="tags" value="healthy"> Healthy</label>
+          <label class="choice"><input type="checkbox" name="tags" value="kids"> Cho trẻ em</label>
+        </fieldset>
+        <div class="field field-wide">
+          <label for="ingredients">Nguyên liệu &amp; cách làm</label>
+          <textarea id="ingredients" name="ingredients" rows="5" placeholder="Mỗi dòng một nguyên liệu hoặc một bước..." required></textarea>
+        </div>
+        <div class="form-actions field-wide">
+          <button class="btn btn-primary" type="submit">Lưu công thức</button>
+          <button class="btn btn-ghost" type="reset">Nhập lại</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Chi tiết công thức: hiện khi URL có #ct01 ... #ct10 (CSS :target) -->
+      <section class="detail" id="ct01" aria-label="Chi tiết Phở bò Hà Nội">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct01-pho-bo.svg" alt="Ảnh minh họa món Phở bò Hà Nội" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT01 · Món chính</span>
+            <h3>Phở bò Hà Nội</h3>
+            <p>Nước dùng ninh xương trong, thơm quế hồi, ăn cùng bánh phở mềm và thịt bò tái.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>90 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Khó</dd></div>
+              <div><dt>Khẩu phần</dt><dd>4 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>450 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>1 kg xương ống bò</li>
+              <li>300 g thăm bò</li>
+              <li>500 g bánh phở</li>
+              <li>Hành, gừng, quế, hồi</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Chần xương, ninh 60 phút với gừng nướng.</li>
+              <li>Thêm quế hồi rang, nêm nước mắm.</li>
+              <li>Trụng bánh phở, xếp thịt, chan nước dùng.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct02" aria-label="Chi tiết Cơm tấm sườn nướng">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct02-com-tam.svg" alt="Ảnh minh họa món Cơm tấm sườn nướng" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT02 · Món chính</span>
+            <h3>Cơm tấm sườn nướng</h3>
+            <p>Sườn ướp sả mật ong nướng than, ăn với cơm tấm, đồ chua và mỡ hành.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>60 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Trung bình</dd></div>
+              <div><dt>Khẩu phần</dt><dd>2 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>620 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>2 miếng sườn cốt lết</li>
+              <li>300 g gạo tấm</li>
+              <li>Sả, tỏi, mật ong</li>
+              <li>Đồ chua, dưa leo</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Ướp sườn 30 phút.</li>
+              <li>Nấu cơm tấm, làm mỡ hành.</li>
+              <li>Nướng sườn vàng hai mặt, bày đĩa.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct03" aria-label="Chi tiết Bún chả Hà Nội">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct03-bun-cha.svg" alt="Ảnh minh họa món Bún chả Hà Nội" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT03 · Món chính</span>
+            <h3>Bún chả Hà Nội</h3>
+            <p>Chả viên và thịt ba chỉ nướng, chấm nước mắm chua ngọt với bún và rau sống.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>70 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Trung bình</dd></div>
+              <div><dt>Khẩu phần</dt><dd>3 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>520 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>400 g thịt ba chỉ</li>
+              <li>300 g thịt xay</li>
+              <li>500 g bún tươi</li>
+              <li>Đu đủ xanh, cà rốt</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Ướp thịt với hành, nước mắm, đường.</li>
+              <li>Nướng chả trên than hoa.</li>
+              <li>Pha nước chấm, thả chả vào bát.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct04" aria-label="Chi tiết Canh chua cá lóc">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct04-canh-chua.svg" alt="Ảnh minh họa món Canh chua cá lóc" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT04 · Canh & súp</span>
+            <h3>Canh chua cá lóc</h3>
+            <p>Vị chua thanh của me, ngọt của dứa, cà chua và giá, đặc trưng miền Tây.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>40 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Trung bình</dd></div>
+              <div><dt>Khẩu phần</dt><dd>4 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>280 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>500 g cá lóc</li>
+              <li>Me chua, dứa, cà chua</li>
+              <li>Bạc hà, đậu bắp, giá</li>
+              <li>Ngò om, ớt</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Nấu nước me, lọc bỏ hạt.</li>
+              <li>Cho cá vào nấu chín.</li>
+              <li>Thêm rau, nêm vừa ăn, rắc ngò om.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct05" aria-label="Chi tiết Súp bí đỏ kem sữa">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct05-sup-bi-do.svg" alt="Ảnh minh họa món Súp bí đỏ kem sữa" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT05 · Canh & súp</span>
+            <h3>Súp bí đỏ kem sữa</h3>
+            <p>Bí đỏ hầm nhừ xay mịn với sữa tươi, béo nhẹ, hợp bữa sáng hoặc khai vị.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>35 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Dễ</dd></div>
+              <div><dt>Khẩu phần</dt><dd>3 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>210 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>600 g bí đỏ</li>
+              <li>1 củ hành tây</li>
+              <li>200 ml sữa tươi</li>
+              <li>Bơ, muối, tiêu</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Xào hành tây với bơ.</li>
+              <li>Cho bí vào hầm 20 phút.</li>
+              <li>Xay mịn, thêm sữa, đun sôi lại.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct06" aria-label="Chi tiết Đậu hũ sốt cà chua">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct06-dau-hu-sot-ca.svg" alt="Ảnh minh họa món Đậu hũ sốt cà chua" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT06 · Món chay</span>
+            <h3>Đậu hũ sốt cà chua</h3>
+            <p>Đậu hũ chiên vàng rim sốt cà chua đậm đà, món chay nhanh cho ngày bận rộn.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>25 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Dễ</dd></div>
+              <div><dt>Khẩu phần</dt><dd>2 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>240 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>4 bìa đậu hũ</li>
+              <li>3 quả cà chua</li>
+              <li>Hành lá</li>
+              <li>Nước tương, đường</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Cắt đậu, chiên vàng.</li>
+              <li>Xào cà chua thành sốt.</li>
+              <li>Cho đậu vào rim 5 phút.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct07" aria-label="Chi tiết Gỏi cuốn chay">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct07-goi-cuon-chay.svg" alt="Ảnh minh họa món Gỏi cuốn chay" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT07 · Món chay</span>
+            <h3>Gỏi cuốn chay</h3>
+            <p>Bánh tráng cuốn rau sống, bún, đậu hũ và cà rốt, chấm tương đậu phộng.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>30 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Dễ</dd></div>
+              <div><dt>Khẩu phần</dt><dd>4 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>180 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>12 bánh tráng</li>
+              <li>Bún, xà lách, rau thơm</li>
+              <li>Đậu hũ, cà rốt</li>
+              <li>Tương đen, đậu phộng</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Chiên đậu, thái sợi cà rốt.</li>
+              <li>Nhúng bánh tráng, xếp nhân, cuốn chặt.</li>
+              <li>Pha tương chấm đậu phộng.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct08" aria-label="Chi tiết Rau củ xào nấm">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct08-rau-cu-xao.svg" alt="Ảnh minh họa món Rau củ xào nấm" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT08 · Món chay</span>
+            <h3>Rau củ xào nấm</h3>
+            <p>Bông cải, cà rốt, nấm đông cô xào nhanh lửa lớn, giữ màu xanh giòn.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>20 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Dễ</dd></div>
+              <div><dt>Khẩu phần</dt><dd>3 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>160 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>1 bông cải xanh</li>
+              <li>1 củ cà rốt</li>
+              <li>100 g nấm đông cô</li>
+              <li>Dầu hào chay, tỏi</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Sơ chế, chần bông cải.</li>
+              <li>Phi tỏi, xào nấm và cà rốt.</li>
+              <li>Cho bông cải, nêm dầu hào chay.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct09" aria-label="Chi tiết Bánh flan caramel">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct09-banh-flan.svg" alt="Ảnh minh họa món Bánh flan caramel" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT09 · Tráng miệng</span>
+            <h3>Bánh flan caramel</h3>
+            <p>Lớp caramel đắng nhẹ phủ trên phần bánh trứng sữa mềm mịn, ăn lạnh.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>60 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Trung bình</dd></div>
+              <div><dt>Khẩu phần</dt><dd>6 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>230 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>4 quả trứng</li>
+              <li>400 ml sữa tươi</li>
+              <li>100 g đường</li>
+              <li>Vani</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Thắng caramel, đổ đáy khuôn.</li>
+              <li>Đánh trứng sữa, lọc qua rây.</li>
+              <li>Hấp lửa nhỏ 30 phút, để lạnh.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+      <section class="detail" id="ct10" aria-label="Chi tiết Chè đậu xanh nước cốt dừa">
+        <article class="detail-card">
+          <a class="detail-close" href="#recipes" aria-label="Đóng">×</a>
+          <img src="assets/images/ct10-che-dau-xanh.svg" alt="Ảnh minh họa món Chè đậu xanh nước cốt dừa" width="800" height="600">
+          <div class="detail-body">
+            <span class="card-code">CT10 · Tráng miệng</span>
+            <h3>Chè đậu xanh nước cốt dừa</h3>
+            <p>Đậu xanh nấu nhừ ngọt thanh, rưới nước cốt dừa béo và mè rang.</p>
+            <dl class="detail-info">
+              <div><dt>Thời gian</dt><dd>45 phút</dd></div>
+              <div><dt>Độ khó</dt><dd>Dễ</dd></div>
+              <div><dt>Khẩu phần</dt><dd>4 người</dd></div>
+              <div><dt>Năng lượng</dt><dd>260 kcal</dd></div>
+            </dl>
+            <h4>Nguyên liệu</h4>
+            <ul>
+              <li>200 g đậu xanh cà vỏ</li>
+              <li>150 g đường</li>
+              <li>200 ml nước cốt dừa</li>
+              <li>Mè rang</li>
+            </ul>
+            <h4>Cách làm</h4>
+            <ol>
+              <li>Ngâm đậu 2 giờ.</li>
+              <li>Nấu nhừ, thêm đường.</li>
+              <li>Múc ra chén, rưới cốt dừa.</li>
+            </ol>
+            <a class="btn btn-primary" href="#recipes">← Quay lại danh sách</a>
+          </div>
+        </article>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 BếpXanh · WDLab03 – HTML &amp; CSS Management Application · Chạy offline, không dùng JavaScript.</p>
+  </footer>
+</body>
+</html>

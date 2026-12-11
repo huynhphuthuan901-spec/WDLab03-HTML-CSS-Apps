@@ -1,0 +1,515 @@
+/* =========================================================
+   BếpXanh – Sổ tay công thức | styles.css
+   1. Biến & reset   2. Header   3. Hero & stats
+   4. Bộ lọc + thẻ món   5. Bảng dữ liệu   6. Nhóm món
+   7. Form   8. Chi tiết (:target)   9. Trang xác nhận
+   10. Responsive
+   ========================================================= */
+
+/* ---------- 1. Biến & reset ---------- */
+:root {
+  --green: #2f6b4f;
+  --green-dark: #1f4a36;
+  --green-soft: #e3efe7;
+  --cream: #fbf6ee;
+  --paper: #ffffff;
+  --ink: #2a2a26;
+  --muted: #6d6a62;
+  --line: #e7dfd2;
+  --orange: #e2793f;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(47, 54, 40, .08);
+  --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--green); }
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 .5em; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+section { scroll-margin-top: 90px; }
+
+.overline {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--orange);
+}
+
+/* ---------- 2. Header (Flexbox + sticky) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 32px;
+  background: rgba(251, 246, 238, .92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.brand b { color: var(--green); }
+
+.brand small {
+  display: block;
+  font-size: .7rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.main-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.main-nav .nav-cta {
+  background: var(--green);
+  color: #fff;
+}
+
+.main-nav .nav-cta:hover { background: var(--green-dark); color: #fff; }
+
+/* ---------- Nút dùng chung ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--green);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+
+.btn-primary { background: var(--green); color: #fff; }
+.btn-ghost { background: transparent; color: var(--green); }
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Hero (Grid 2 cột) & Stats ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 56px 0 32px;
+}
+
+.hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+
+.hero h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--green);
+}
+
+.hero p { color: var(--muted); font-size: 1.1rem; max-width: 520px; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.hero-art { position: relative; margin: 0; }
+
+.hero-art img { border-radius: 28px; box-shadow: var(--shadow); }
+
+.hero-tag {
+  position: absolute;
+  left: -16px;
+  bottom: 24px;
+  padding: 10px 18px;
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.stat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.stat strong { font-size: 2rem; color: var(--green); }
+.stat p { margin: 0; color: var(--muted); }
+
+/* ---------- Tiêu đề section ---------- */
+.section-head { margin-bottom: 24px; }
+.section-head p { color: var(--muted); margin: 0; }
+
+.count-badge {
+  font-size: .9rem;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  vertical-align: middle;
+}
+
+.recipes, .data, .groups, .form-section { padding: 32px 0; }
+
+/* ---------- 4. Bộ lọc CSS-only (:checked) ---------- */
+.filter-input {               /* ẩn radio nhưng vẫn bấm được qua label */
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filters label {
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.filters label:hover { border-color: var(--green); }
+
+/* Nhãn đang chọn: radio :checked ~ .filters label[for=...] */
+#f-all:checked ~ .filters label[for="f-all"],
+#f-main:checked ~ .filters label[for="f-main"],
+#f-soup:checked ~ .filters label[for="f-soup"],
+#f-veg:checked ~ .filters label[for="f-veg"],
+#f-dessert:checked ~ .filters label[for="f-dessert"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.filter-input:focus-visible ~ .filters { outline: 3px dashed var(--orange); outline-offset: 6px; }
+
+/* Ẩn thẻ không thuộc nhóm đang chọn (attribute selector) */
+#f-main:checked ~ .recipe-grid .recipe-card:not([data-group="main"]),
+#f-soup:checked ~ .recipe-grid .recipe-card:not([data-group="soup"]),
+#f-veg:checked ~ .recipe-grid .recipe-card:not([data-group="veg"]),
+#f-dessert:checked ~ .recipe-grid .recipe-card:not([data-group="dessert"]) {
+  display: none;
+}
+
+/* ---------- Lưới thẻ món (Grid auto-fit) ---------- */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.recipe-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+.card-media { position: relative; display: block; }
+.card-media img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green);
+}
+
+.badge[data-group="soup"]    { background: #c4692f; }
+.badge[data-group="veg"]     { background: #4f8a2f; }
+.badge[data-group="dessert"] { background: #b0476b; }
+
+.card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.card-code { font-size: .78rem; font-weight: 700; color: var(--muted); letter-spacing: .08em; }
+.card-body h3 { font-size: 1.15rem; margin: 4px 0 6px; }
+.card-body h3 a { color: var(--ink); text-decoration: none; }
+.card-body h3 a:hover { color: var(--green); }
+.card-body p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; flex: 1; }
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card-meta li {
+  font-size: .8rem;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.level[data-level="easy"]   { color: #2e7d32; }
+.level[data-level="medium"] { color: #b26a00; }
+.level[data-level="hard"]   { color: #c62828; }
+
+/* ---------- 5. Bảng dữ liệu ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+caption { text-align: left; padding: 14px 18px; font-weight: 600; }
+th, td { padding: 12px 18px; text-align: left; border-top: 1px solid var(--line); }
+th { background: var(--green-soft); color: var(--green-dark); font-size: .85rem; }
+tbody tr:nth-child(even) { background: #fdfaf5; }
+tbody tr:hover { background: #f3efe6; }
+
+/* ---------- 6. Nhóm món ---------- */
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.group-card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  border-top: 6px solid var(--green);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+
+.group-card[data-group="soup"]    { border-top-color: #c4692f; }
+.group-card[data-group="veg"]     { border-top-color: #4f8a2f; }
+.group-card[data-group="dessert"] { border-top-color: #b0476b; }
+
+.group-card h3 { display: flex; justify-content: space-between; align-items: baseline; }
+.group-card h3 span { font-size: .8rem; color: var(--muted); font-weight: 500; }
+.group-card p { color: var(--muted); margin-top: 0; }
+.group-card ul { padding-left: 18px; margin: 0; }
+
+/* ---------- 7. Form ---------- */
+.recipe-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.field-wide { grid-column: 1 / -1; }
+
+fieldset.field {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+legend { font-weight: 600; padding: 0 6px; }
+label { font-weight: 600; font-size: .92rem; }
+.choice { font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--green); background: #fff; }
+
+/* Trạng thái lỗi validation sau khi người dùng đã nhập */
+input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #c62828; }
+
+.form-actions { display: flex; gap: 12px; }
+
+/* ---------- 8. Chi tiết món bằng :target ---------- */
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 100;               /* cao hơn header (50) */
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 30, 24, .6);
+}
+
+.detail:target { display: grid; }
+
+.detail-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  width: min(960px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--paper);
+  border-radius: 24px;
+}
+
+.detail-card > img { height: 100%; object-fit: cover; }
+.detail-body { padding: 28px 32px; }
+.detail-body h4 { margin-top: 18px; color: var(--green-dark); }
+.detail-body ul, .detail-body ol { padding-left: 20px; margin: 0; }
+
+.detail-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.detail-info div { background: var(--cream); border-radius: 10px; padding: 8px 12px; }
+.detail-info dt { font-size: .75rem; color: var(--muted); }
+.detail-info dd { margin: 0; font-weight: 600; }
+.detail-body .btn { margin-top: 20px; }
+
+.detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.6rem;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 48px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- 9. Trang xác nhận ---------- */
+.result-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.result-card {
+  max-width: 520px;
+  padding: 40px;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.result-card img { margin: 0 auto 12px; }
+.result-note { background: #fff4e5; border-radius: 12px; padding: 12px 16px; font-size: .92rem; }
+.back-link { display: block; margin-top: 14px; }
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .recipe-form { grid-template-columns: repeat(2, 1fr); }
+  .detail-card { grid-template-columns: 1fr; }
+  .detail-card > img { max-height: 260px; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; align-items: flex-start; padding: 10px 16px; }
+  .main-nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; }
+  .main-nav a { white-space: nowrap; }
+  main { padding: 0 16px; }
+  .hero-tag { left: 12px; }
+  .recipe-form { grid-template-columns: 1fr; padding: 20px; }
+  .form-actions { flex-direction: column; }
+  .detail { padding: 10px; }
+  .detail-body { padding: 20px; }
+  .detail-info { grid-template-columns: 1fr 1fr; }
+}
